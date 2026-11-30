@@ -4,7 +4,7 @@ Idiomatic .NET over the C ABI. Construct a `Radar` from a JSON spec, then drive 
 with `Command(json) -> json`.
 
 ```bash
-dotnet add package WickraRadar
+dotnet add package Wickra.Radar
 ```
 
 ```csharp
