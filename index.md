@@ -4,12 +4,14 @@ title: Wickra Radar — perp-universe alert radar
 titleTemplate: false
 
 hero:
-  name: "Wickra Radar"
+  name: "Wickra Radar "
   text: "Alert the whole perp universe."
   tagline: "A crash early-warning seismograph for perpetual futures: OI delta, funding flip, book imbalance, liquidation clusters and OI/price divergence, in ten languages. Deterministic, byte-identical."
   image:
     src: /wickra-mark.svg
     alt: Wickra Radar
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -49,7 +51,7 @@ const installTabs = [
   { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-radar' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-radar-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-radar/releases' },
-  { label: 'C#',     lang: 'bash', code: 'dotnet add package WickraRadar' },
+  { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Radar' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-radar-go' },
   { label: 'Java',   lang: 'xml',  code: '<!-- Maven Central -->\n<dependency>\n  <groupId>org.wickra</groupId>\n  <artifactId>wickra-radar</artifactId>\n  <version>0.2.3</version>\n</dependency>' },
   { label: 'R',      lang: 'r',    code: 'install.packages("wickraradar", repos = "https://wickra-lib.r-universe.dev")' },
