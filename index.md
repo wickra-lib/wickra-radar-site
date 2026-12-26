@@ -41,7 +41,7 @@ features:
     details: A RadarSpec is a list of weighted signals plus a threshold and limit. Because it is data, the exact same radar crosses the C ABI and WASM unchanged.
   - icon: 🌐
     title: Ten languages
-    details: "The core is a JSON-over-C-ABI data API (Radar::command) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R, plus a command-line reference consumer."
+    details: "Stream events in with feed and read alerts, or hand scan a whole universe at once. Every binding speaks these JSON commands to Radar::command; the wickra-radar CLI scans a file of events."
 ---
 
 <script setup>
@@ -129,8 +129,8 @@ C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `Radar` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes.
+The spec goes in once, when the `Radar` is made; after that `scan` takes the events per
+perp and returns the alerts above the threshold, each with its factor map.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -141,5 +141,5 @@ consume the same typed microstructure feeds — open interest, funding, order-bo
 liquidations — that [`wickra-core`](https://github.com/wickra-lib/wickra) and the
 backtester use, so a live alert and a backtest see identical numbers.
 
-> Wickra Radar is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Radar raises alerts and never trades on them; how to react is your decision.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

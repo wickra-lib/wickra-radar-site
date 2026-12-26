@@ -3,13 +3,7 @@ title: Benchmarks
 description: "A radar's cost is dominated by folding a perp universe (open interest, funding, order-book and liquidation events) into per-signal scores and aggregating a RadarAlert across…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Radar. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Radar benchmarks
 
 A radar's cost is dominated by folding a perp universe (open interest, funding,
 order-book and liquidation events) into per-signal scores and aggregating a
@@ -28,8 +22,7 @@ The `radar-bench` crate (criterion) covers a scan across a matrix of:
 
 ## Methodology
 
-Run against fixed, in-process synthetic universes so the numbers are reproducible
-and contain no I/O variance:
+The perp events are generated once, before the clock starts; only the scan is timed:
 
 ```bash
 cargo bench -p radar-bench
@@ -37,9 +30,8 @@ cargo bench -p radar-bench
 
 ## Results
 
-Measured on one developer machine (release build, `parallel` feature), median
-criterion estimates. Treat these as orders of magnitude, not guarantees — they
-vary with CPU and toolchain.
+Median criterion estimates of the `parallel` build on a single developer machine; the
+per-symbol cost is the figure to carry over to other hardware, not the total.
 
 A full batch `scan` with the composite spec (all five signals) over a synthetic
 universe:
@@ -62,5 +54,3 @@ on the order of 16M events/second.
 These figures bound the scan overhead only. End-to-end time in a real run also
 depends on loading the events from disk or a live feed, which these in-process
 benchmarks do not capture.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-radar/blob/main/BENCHMARKS.md), measured with the commands it names.
