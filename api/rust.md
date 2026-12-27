@@ -4,11 +4,11 @@ The native crate. Fold a `RadarSpec` over an event batch with `scan`, or drive a
 `Radar` handle with the JSON command protocol every other binding uses.
 
 ```bash
-cargo add wickra-radar
+cargo add wickra-radar-core
 ```
 
 ```rust
-use radar_core::{scan, Event, RadarSpec};
+use wickra_radar_core::{scan, Event, RadarSpec};
 use std::collections::BTreeMap;
 
 let spec = RadarSpec::from_json(SPEC).expect("valid spec");
