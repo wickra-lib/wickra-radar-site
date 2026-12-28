@@ -5,13 +5,12 @@ A `wasm-bindgen` build for the browser and other WebAssembly runtimes. The same
 path that produces byte-identical output to the parallel scan.
 
 ```bash
-npm install wickra-radar-wasm
+npm install wickra-radar-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Radar } from 'wickra-radar-wasm'
-
-await init()
+import { Radar } from 'wickra-radar-wasm'
 
 const spec = JSON.stringify({
   symbols: ['AAA'],

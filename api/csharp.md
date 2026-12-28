@@ -4,11 +4,11 @@ Idiomatic .NET over the C ABI. Construct a `Radar` from a JSON spec, then drive 
 with `Command(json) -> json`.
 
 ```bash
-dotnet add package WickraRadar
+dotnet add package Wickra.Radar
 ```
 
 ```csharp
-using WickraRadar;
+using Wickra.Radar;
 
 var spec = """
 {"symbols":["AAA"],
@@ -17,8 +17,12 @@ var spec = """
 """;
 
 using var radar = new Radar(spec);
-var response = radar.Command("""{"cmd":"scan","events":{ }}""");
-Console.WriteLine(response);
+var response = radar.Command("""
+{"cmd":"scan","events":{"AAA":[
+  {"kind":"derivatives","ts":1,"open_interest":100.0,"funding_rate":0.0004,"mark_price":100.0},
+  {"kind":"derivatives","ts":2,"open_interest":101.0,"funding_rate":-0.0004,"mark_price":100.0}]}}
+""");
+Console.WriteLine(response); // one alert: the funding rate changed its sign
 ```
 
 Targets .NET 8.

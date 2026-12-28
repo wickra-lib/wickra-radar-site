@@ -4,12 +4,14 @@ title: Wickra Radar — perp-universe alert radar
 titleTemplate: false
 
 hero:
-  name: "Wickra Radar"
+  name: "Wickra Radar "
   text: "Alert the whole perp universe."
   tagline: "A crash early-warning seismograph for perpetual futures: OI delta, funding flip, book imbalance, liquidation clusters and OI/price divergence, in ten languages. Deterministic, byte-identical."
   image:
     src: /wickra-mark.svg
     alt: Wickra Radar
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -39,17 +41,17 @@ features:
     details: A RadarSpec is a list of weighted signals plus a threshold and limit. Because it is data, the exact same radar crosses the C ABI and WASM unchanged.
   - icon: 🌐
     title: Ten languages
-    details: "The core is a JSON-over-C-ABI data API (Radar::command) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R, plus a command-line reference consumer."
+    details: "Stream events in with feed and read alerts, or hand scan a whole universe at once. Every binding speaks these JSON commands to Radar::command; the wickra-radar CLI scans a file of events."
 ---
 
 <script setup>
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-radar' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-radar' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-radar' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-radar-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-radar-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-radar/releases' },
-  { label: 'C#',     lang: 'bash', code: 'dotnet add package WickraRadar' },
+  { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Radar' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-radar-go' },
   { label: 'Java',   lang: 'xml',  code: '<!-- Maven Central -->\n<dependency>\n  <groupId>org.wickra</groupId>\n  <artifactId>wickra-radar</artifactId>\n  <version>0.2.4</version>\n</dependency>' },
   { label: 'R',      lang: 'r',    code: 'install.packages("wickraradar", repos = "https://wickra-lib.r-universe.dev")' },
@@ -127,8 +129,8 @@ C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `Radar` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes.
+The spec goes in once, when the `Radar` is made; after that `scan` takes the events per
+perp and returns the alerts above the threshold, each with its factor map.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -139,5 +141,5 @@ consume the same typed microstructure feeds — open interest, funding, order-bo
 liquidations — that [`wickra-core`](https://github.com/wickra-lib/wickra) and the
 backtester use, so a live alert and a backtest see identical numbers.
 
-> Wickra Radar is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Radar raises alerts and never trades on them; how to react is your decision.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
